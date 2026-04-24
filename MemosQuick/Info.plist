@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Aplikacja żyje wyłącznie w menu barze — brak ikony w Docku -->
+	<key>LSUIElement</key>
+	<true/>
+
+	<!-- Minimalna wersja macOS -->
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+
+	<!-- Wymagane przez macOS dla screencapture -->
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>MemosQuick potrzebuje dostępu do ekranu, aby przechwytywać zrzuty ekranu do Twoich notatek.</string>
+
+	<!-- Wymagane dla sieci lokalnej (Memos self-hosted) -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>MemosQuick łączy się z Twoim serwerem Memos w sieci lokalnej.</string>
+
+	<key>CFBundleDisplayName</key>
+	<string>MemosQuick</string>
+
+	<key>CFBundleName</key>
+	<string>MemosQuick</string>
+
+	<key>CFBundleIdentifier</key>
+	<string>com.memosquick.app</string>
+
+	<key>CFBundleVersion</key>
+	<string>1</string>
+
+	<key>CFBundleShortVersionString</key>
+	<string>1.1</string>
+
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+
+	<!-- macOS Service: zaznaczony tekst → panel Memos -->
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Dodaj do Memos</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>addTextToMemos</string>
+			<key>NSPortName</key>
+			<string>MemosQuick</string>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.utf8-plain-text</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
